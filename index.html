@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Announcement</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card {
+    text-align: center;
+    padding: 40px 25px;
+    max-width: 550px;
+    width: 90%;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    background: #111;
+    animation: appear 1s ease;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #999;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 16px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: #ff3434;
+    color: white;
+    transform: scale(1.06);
+}
+
+#rickroll {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 10;
+}
+
+#rickroll iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#rickroll.show {
+    display: block;
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="landing">
+    <h1>Important Announcement</h1>
+    <p>
+        We've prepared something special for you.
+        Click below to continue.
+    </p>
+    <button onclick="rickroll()">View Announcement →</button>
+</div>
+
+<div id="rickroll">
+    <iframe
+        id="video"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<script>
+function rickroll() {
+    document.getElementById("landing").style.display = "none";
+
+    document.getElementById("rickroll").classList.add("show");
+
+    document.getElementById("video").src =
+    "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=1&playsinline=1";
+}
+</script>
+
+</body>
+</html>
