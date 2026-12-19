@@ -3,147 +3,240 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>System Security</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentinel Security Center</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#08090d;color:white;
- font-family:Arial,sans-serif;min-height:100vh;
- display:grid;place-items:center;overflow:hidden;
+ margin:0;background:#080b10;color:#e8edf5;
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;display:grid;place-items:center;
 }
-.card{
- width:min(520px,92%);padding:35px;
- background:#11141c;border:1px solid #292d38;
- border-radius:16px;text-align:center;
- box-shadow:0 20px 80px #000;
+.panel{
+ width:min(760px,94%);background:#111720;
+ border:1px solid #283342;border-radius:10px;
+ overflow:hidden;box-shadow:0 25px 100px #000;
 }
-h1{letter-spacing:3px}
-.sub{color:#9299a9;line-height:1.6}
+.top{
+ padding:19px 24px;background:#151e29;
+ border-bottom:1px solid #283342;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-size:17px;font-weight:bold;letter-spacing:1px}
+.brand span{color:#e24d56}
+.version{font-size:11px;color:#8290a3}
+.content{padding:30px}
+h1{font-size:25px;margin:0 0 10px}
+.muted{color:#8997a9;font-size:13px;line-height:1.7}
+.status{
+ display:flex;align-items:center;gap:13px;
+ padding:17px;background:#17232b;
+ border:1px solid #29434a;border-radius:7px;
+ margin:25px 0;
+}
+.dot{width:11px;height:11px;border-radius:50%;background:#e2ad48}
+.status strong{font-size:14px}
+.status small{display:block;color:#91a0af;margin-top:5px}
 button{
- padding:15px 38px;border:0;border-radius:6px;
- background:#e52d36;color:white;font-weight:bold;
- cursor:pointer;font-size:16px;margin-top:20px;
+ background:#2876c8;color:white;border:0;
+ padding:13px 23px;border-radius:5px;
+ font-weight:bold;cursor:pointer;font-size:14px;
 }
-button:hover{background:#ff4650}
-#scan{display:none;width:min(550px,92%)}
-.bar{height:9px;background:#282b35;border-radius:10px;margin:22px 0;overflow:hidden}
-#progress{height:100%;width:0;background:#ed303b;transition:width .3s}
-#status{color:#ff555d;margin:15px}
-.warning{
- text-align:left;background:#21171b;border:1px solid #68252b;
- padding:13px;margin:9px 0;border-radius:7px;
- animation:pop .3s ease;
+button:hover{background:#398ce0}
+.footer{
+ padding:14px 24px;border-top:1px solid #283342;
+ color:#6f7d90;font-size:11px;
+ display:flex;justify-content:space-between;
 }
-#result{display:none;position:fixed;inset:0;background:#090000;
- z-index:5;text-align:center;place-items:center;padding:20px}
-#result.show{display:grid}
-#result h1{color:#ff303b;font-size:clamp(35px,8vw,75px)}
-#result p{color:#aaa}
-#rick{display:none;position:fixed;inset:0;background:black;z-index:10}
-#rick iframe{width:100%;height:100%;border:0}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(3px,-2px)}75%{transform:translate(-3px,2px)}}
-.glitch{animation:shake .15s infinite}
+#scan{display:none}
+.scanhead{display:flex;justify-content:space-between;align-items:center}
+#percent{font-size:25px;font-weight:bold}
+.track{height:7px;background:#283342;border-radius:10px;overflow:hidden;margin:16px 0}
+#progress{height:100%;width:0;background:#3187d9;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.stat{background:#18212d;padding:15px;border:1px solid #293748;border-radius:6px}
+.stat b{font-size:21px;display:block;margin-bottom:6px}
+.stat small{font-size:11px;color:#8997a9}
+.results{border:1px solid #293748;border-radius:6px;overflow:hidden}
+.resultrow{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:13px 15px;border-bottom:1px solid #293748;
+ font-size:12px;
+}
+.resultrow:last-child{border:0}
+.danger{color:#e56a70}
+.good{color:#65c69a}
+#emergency{display:none;text-align:center}
+.alert{
+ color:#ee626a;font-size:12px;letter-spacing:3px;
+ margin-bottom:20px;
+}
+#emergency h1{font-size:clamp(28px,6vw,48px)}
+#emergency .muted{margin:18px 0}
+.loader{
+ width:35px;height:35px;border:3px solid #333d4b;
+ border-top-color:#e45b63;border-radius:50%;
+ margin:25px auto;animation:spin 1s linear infinite;
+}
+#video{display:none;position:fixed;inset:0;background:#000;z-index:10}
+#video iframe{width:100%;height:100%;border:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:500px){
+ .content{padding:20px}
+ .stats{grid-template-columns:1fr}
+ .footer{font-size:9px}
+}
 </style>
 </head>
 <body>
 
-<div class="card" id="entry">
- <h1>SYSTEM SECURITY</h1>
- <p class="sub">Your device may require a security verification.
- Complete the check to continue.</p>
- <button onclick="start()">ENTER SYSTEM</button>
- <p class="sub" style="font-size:11px;margin-top:25px">
- Secure Access Portal
- </p>
-</div>
+<div class="panel" id="main">
+ <div class="top">
+  <div class="brand">◈ SENTINEL <span>SECURITY</span></div>
+  <div class="version">SECURITY CENTER · 4.8.2</div>
+ </div>
 
-<div class="card" id="scan">
- <h2>SECURITY SCANNER</h2>
- <p class="sub">Simulated system scan in progress...</p>
- <div class="bar"><div id="progress"></div></div>
- <h2 id="percent">0%</h2>
- <p id="status">Initializing scanner...</p>
- <div id="warnings"></div>
-</div>
+ <div class="content" id="welcome">
+  <h1>Welcome to Security Center</h1>
+  <p class="muted">
+   Your security dashboard is ready.
+   Run a system assessment to review your security status
+   and identify potential vulnerabilities.
+  </p>
 
-<div id="result">
- <div>
-  <h1 id="finaltext">SYSTEM COMPROMISED</h1>
-  <p id="count">Preparing emergency recovery...</p>
+  <div class="status">
+   <div class="dot"></div>
+   <div>
+    <strong>Security assessment required</strong>
+    <small>Last assessment: Not available</small>
+   </div>
+  </div>
+
+  <button onclick="beginScan()">RUN SECURITY CHECK →</button>
+ </div>
+
+ <div class="content" id="scan">
+  <div class="scanhead">
+   <div>
+    <h1>System Assessment</h1>
+    <p class="muted" id="scanstatus">Initializing assessment...</p>
+   </div>
+   <div id="percent">0%</div>
+  </div>
+
+  <div class="track"><div id="progress"></div></div>
+
+  <div class="stats">
+   <div class="stat"><b id="files">0</b><small>Items examined</small></div>
+   <div class="stat"><b id="threats">0</b><small>Alerts detected</small></div>
+   <div class="stat"><b id="elapsed">00:00</b><small>Elapsed time</small></div>
+  </div>
+
+  <div class="results" id="logs">
+   <div class="resultrow">
+    <span>Security initialization</span>
+    <span class="good">READY</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="content" id="emergency">
+  <div class="alert">SECURITY RESPONSE</div>
+  <h1>CRITICAL STATUS</h1>
+  <p class="muted">
+   Multiple security alerts have been identified.
+   An automated response has been initiated.
+  </p>
+  <div class="loader"></div>
+  <p class="muted" id="timer">Preparing response...</p>
+ </div>
+
+ <div class="footer">
+  <span>SENTINEL SECURITY SYSTEMS</span>
+  <span>Protection Dashboard</span>
  </div>
 </div>
 
-<div id="rick">
- <iframe id="video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<div id="video">
+ <iframe id="player"
+  allow="autoplay; encrypted-media; picture-in-picture"
+  allowfullscreen></iframe>
 </div>
 
 <script>
-let warnings=[
- "⚠ CRITICAL THREAT DETECTED",
- "⚠ 12 SUSPICIOUS FILES FOUND",
- "⚠ SECURITY FIREWALL FAILED",
- "⚠ 47 VIRUSES DETECTED",
- "⚠ SYSTEM INTEGRITY: COMPROMISED",
- "⚠ EMERGENCY RECOVERY REQUIRED"
+const $=id=>document.getElementById(id);
+
+const events=[
+ ["System files assessment","COMPLETED"],
+ ["Network integrity review","COMPLETED"],
+ ["Registry analysis","WARNING"],
+ ["Suspicious process review","WARNING"],
+ ["Security configuration","WARNING"],
+ ["Threat intelligence check","WARNING"],
+ ["System integrity verification","CRITICAL"],
+ ["Final security assessment","CRITICAL"]
 ];
 
-function start(){
- document.getElementById("entry").style.display="none";
- document.getElementById("scan").style.display="block";
+function beginScan(){
+ $("welcome").style.display="none";
+ $("scan").style.display="block";
 
- let progress=0;
- let warningIndex=0;
+ let p=0,step=0,start=Date.now();
 
- let timer=setInterval(()=>{
-  progress+=Math.floor(Math.random()*9)+4;
-  if(progress>100)progress=100;
+ let interval=setInterval(()=>{
+  p=Math.min(100,p+Math.floor(Math.random()*5)+2);
 
-  document.getElementById("progress").style.width=progress+"%";
-  document.getElementById("percent").innerText=progress+"%";
-  document.getElementById("status").innerText=
-   progress<100?"Scanning system files...":"Scan completed.";
+  $("progress").style.width=p+"%";
+  $("percent").innerText=p+"%";
+  $("files").innerText=(p*184).toLocaleString();
+  $("threats").innerText=Math.floor(p/13);
 
-  if(progress>warningIndex*14 && warningIndex<warnings.length){
-   let box=document.createElement("div");
-   box.className="warning";
-   box.innerText=warnings[warningIndex++];
-   document.getElementById("warnings").prepend(box);
+  let seconds=Math.floor((Date.now()-start)/1000);
+  $("elapsed").innerText=
+   "00:"+String(seconds).padStart(2,"0");
+
+  $("scanstatus").innerText=
+   p<100?"Examining system components...":"Assessment completed.";
+
+  let target=Math.floor(p/13);
+  while(step<Math.min(target,events.length)){
+   let [name,status]=events[step++];
+   let row=document.createElement("div");
+   row.className="resultrow";
+   let a=document.createElement("span");
+   let b=document.createElement("span");
+   a.textContent=name;
+   b.textContent=status;
+   b.className=status==="COMPLETED"?"good":"danger";
+   row.append(a,b);
+   $("logs").prepend(row);
   }
 
-  if(progress>=100){
-   clearInterval(timer);
-   setTimeout(countdown,1200);
+  if(p>=100){
+   clearInterval(interval);
+   setTimeout(showEmergency,1500);
   }
- },450);
+ },500);
 }
 
-function countdown(){
- document.getElementById("scan").style.display="none";
- let result=document.getElementById("result");
- result.classList.add("show");
- result.classList.add("glitch");
+function showEmergency(){
+ $("scan").style.display="none";
+ $("emergency").style.display="block";
 
- let n=5;
- document.getElementById("count").innerText="Emergency recovery in "+n+"...";
+ let n=8;
+ $("timer").innerText="Initiating recovery protocol...";
 
- let timer=setInterval(()=>{
+ let countdown=setInterval(()=>{
   n--;
-  document.getElementById("count").innerText=
-   n>0?"Emergency recovery in "+n+"...":"";
+  $("timer").innerText=
+   "Recovery sequence: "+n;
+
   if(n<=0){
-   clearInterval(timer);
-   result.classList.remove("glitch");
-   document.getElementById("finaltext").innerText="JUST KIDDING.";
-   document.getElementById("count").innerText="You've been Rickrolled.";
-   setTimeout(()=>{
-    result.style.display="none";
-    let rick=document.getElementById("rick");
-    rick.style.display="block";
-    document.getElementById("video").src=
-     "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=1";
-   },1800);
+   clearInterval(countdown);
+   $("main").style.display="none";
+   $("video").style.display="block";
+   $("player").src=
+    "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=1&playsinline=1";
   }
  },1000);
 }
